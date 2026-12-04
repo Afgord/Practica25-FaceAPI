@@ -3,11 +3,11 @@ const emoji = document.getElementById("emoji");
 const emotionText = document.getElementById("emotion-text");
 
 async function loadModels() {
-    await faceAPI.nets.tinyFaceDetector.loadFromUri('./models');
-    await faceAPI.nets.faceExpressionNet.loadFromUri('./models');
+    await faceapi.nets.tinyFaceDetector.loadFromUri('./models');
+    await faceapi.nets.faceExpressionNet.loadFromUri('./models');
 }
 
-async function startCamera () {
+async function startCamera() {
     const stream = await navigator.mediaDevices.getUserMedia({
         video: true
     })
@@ -15,13 +15,13 @@ async function startCamera () {
     video.srcObject = stream;
 }
 
-async function detectEmotion () {
+async function detectEmotion() {
     const deteccion = await faceapi.detectSingleFace(
         video,
-        new faceAPI.TinyFaceDetectorOptions()
+        new faceapi.TinyFaceDetectorOptions()
     )
-    .withFaceExpressions();
-    if(deteccion) {
+        .withFaceExpressions();
+    if (deteccion) {
         const expression = deteccion.expressions;
 
         console.log(expression);
@@ -33,15 +33,15 @@ async function detectEmotion () {
 }
 
 function updateUI(emotion) {
-    // Emojis por emociÃ³n
+    // Emojis por emoción
     const emojis = {
-        happy: "ðŸ˜„",
-        sad: "ðŸ˜¢",
-        angry: "ðŸ˜¡",
-        surprised: "ðŸ˜²",
-        fearful: "ðŸ˜¨",
-        disgusted: "ðŸ¤¢",
-        neutral: "ðŸ˜"
+        happy: "😄",
+        sad: "😢",
+        angry: "😡",
+        surprised: "😲",
+        fearful: "😨",
+        disgusted: "🤢",
+        neutral: "😐"
     };
 
 
@@ -67,23 +67,23 @@ function getMainEmotion(expressions) {
     let maxValue = 0;
 
 
-    // EmociÃ³n inicial
+    // Emoción inicial
     let mainEmotion = "neutral";
 
 
-    // Recorre cada emociÃ³n
+    // Recorre cada emoción
     for (let emotion in expressions) {
 
 
-        // Si encuentra una emociÃ³n mayor
+        // Si encuentra una emoción mayor
         if (expressions[emotion] > maxValue) {
 
 
-            // Guarda el valor mÃ¡s alto
+            // Guarda el valor más alto
             maxValue = expressions[emotion];
 
 
-            // Guarda emociÃ³n principal
+            // Guarda emoción principal
             mainEmotion = emotion;
         }
     }
@@ -95,7 +95,7 @@ function getMainEmotion(expressions) {
 async function init() {
     await loadModels();
     await startCamera();
-    setInterval(detectEmotion, 2000);
+    setInterval(detectEmotion, 500);
 }
 
 init();
